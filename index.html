@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agrovaas — Commercial Hydroponic Farm | Pesticide-Free Supply</title>
+  <meta
+    name="description"
+    content="Agrovaas grows pesticide-free, export-grade hydroponic cucumbers and fresh produce using 90% less water and 365-day climate-controlled precision farming for retail, hospitality, and bulk buyers."
+  />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./styles.css?v=0.03g" />
+
+  <!-- Always start cleanly at the top of the page on refresh -->
+  <script>
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (window.location.hash) history.replaceState(null, '', window.location.pathname + window.location.search);
+    window.scrollTo(0, 0);
+  </script>
+
+  <!-- Three.js Import Map -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/examples/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Agrovaas Opening Intro Reveal -->
+  <div class="intro-curtain" id="intro-curtain" aria-hidden="true">
+    <div class="intro-inner">
+      <img
+        src="./assets/agrovaas_logo.png"
+        alt="Agrovaas — Fresh Goodness From Our Farms"
+        class="intro-logo-img"
+        width="240"
+        height="144"
+        style="width:240px;max-width:70vw;height:auto;"
+      />
+      <div class="intro-tagline">CONTROLLED-ENVIRONMENT HYDROPONIC FARMS</div>
+      <div class="intro-bar"><span></span></div>
+    </div>
+  </div>
+
+  <!-- Sticky Top Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand-logo" aria-label="Agrovaas Home">
+        <img
+          src="./assets/agrovaas_logo.png"
+          alt="Agrovaas — Fresh Goodness From Our Farms"
+          class="brand-logo-img"
+          width="80"
+          height="48"
+          style="height:46px;width:auto;max-width:165px;object-fit:contain;"
+        />
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#step-1">Process</a>
+        <a href="#comparison">Comparison</a>
+        <a href="#metrics">Lab Reports</a>
+        <a href="#bulk-order">Bulk Supply</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#bulk-order" class="btn btn-primary btn-sm">Request Bulk Quote</a>
+        <button
+          class="mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <a href="#step-1">5-Step Process</a>
+      <a href="#comparison">Hydroponic vs Traditional</a>
+      <a href="#metrics">Metrics &amp; Lab Reports</a>
+      <a href="#bulk-order" class="btn btn-primary">Request Bulk Quote</a>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       HERO + 5-STAGE 3D SCROLLYTELLING JOURNEY
+  ========================================================= -->
+  <main id="top">
+    <section class="scrolly-section" id="scrolly-section" aria-label="3D Hydroponic Plant Journey">
+      <!-- Sticky 3D Viewport -->
+      <div class="sticky-viewport" id="sticky-viewport">
+        <canvas id="plant-canvas" aria-label="Interactive 3D Isometric Hydroponic Cucumber Plant"></canvas>
+
+        <!-- Clean Subtle Telemetry Pill (Hidden on Hero so 0 clutter on Hero model) -->
+        <div class="telemetry-pill" id="telemetry-pill" aria-live="polite">
+          <span class="pulse-dot"></span>
+          <span id="telemetry-text">Stage 01 • Clean Germination Zone</span>
+        </div>
+
+        <!-- Side Progress Indicator Bar (Steps 1 to 5) -->
+        <aside class="progress-rail" id="progress-rail" aria-label="Process Steps Progress">
+          <div class="rail-track">
+            <div class="rail-fill" id="rail-fill"></div>
+          </div>
+          <button class="rail-node" data-step="1" aria-label="Step 1: Precision Seeding">
+            <span class="node-num">01</span>
+            <span class="node-label">Precision Seeding</span>
+          </button>
+          <button class="rail-node" data-step="2" aria-label="Step 2: Nutrient Circulation">
+            <span class="node-num">02</span>
+            <span class="node-label">Nutrient &amp; Growth</span>
+          </button>
+          <button class="rail-node" data-step="3" aria-label="Step 3: Harvest & Grading">
+            <span class="node-num">03</span>
+            <span class="node-label">Harvest &amp; Grading</span>
+          </button>
+          <button class="rail-node" data-step="4" aria-label="Step 4: Hygienic Packaging">
+            <span class="node-num">04</span>
+            <span class="node-label">Packaging &amp; Cold Chain</span>
+          </button>
+          <button class="rail-node" data-step="5" aria-label="Step 5: Dispatch to Store">
+            <span class="node-num">05</span>
+            <span class="node-label">Dispatch to Store</span>
+          </button>
+        </aside>
+
+        <!-- Hero Overlay (Left-aligned away from the 3D Isometric Model) -->
+        <div class="hero-overlay" id="hero-overlay">
+          <div class="hero-content">
+            <div class="hero-badge">
+              <span class="badge-dot"></span>
+              Commercial Controlled-Environment Agriculture
+            </div>
+            <h1 class="hero-title">
+              Pesticide-Free Hydroponic Cucumbers: Grown with 90% Less Water
+            </h1>
+            <div class="hero-ctas">
+              <a href="#bulk-order" class="btn btn-primary btn-lg">
+                Request Bulk Quote
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </a>
+              <button type="button" class="btn btn-secondary btn-lg" id="explore-process-btn">
+                Explore the Process
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 5v14M5 12l7 7 7-7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="scroll-cue" id="scroll-cue" aria-hidden="true">
+            <span>Scroll to tour the 3D plant</span>
+            <div class="scroll-mouse">
+              <div class="scroll-wheel"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll Triggers & Glassmorphic Info Cards -->
+      <div class="scroll-chapters">
+        <!-- Hero Trigger Spacer -->
+        <div class="chapter hero-spacer" id="hero-trigger" data-stage="0"></div>
+
+        <!-- Step 1: Precision Seeding -->
+        <article class="chapter step-chapter align-left" id="step-1" data-stage="1">
+          <div class="glass-card" id="card-1">
+            <div class="card-header-row">
+              <span class="step-tag">STEP 01 / 05</span>
+              <span class="zone-chip zone-emerald">Nursery Bay</span>
+            </div>
+            <h2>Precision Seeding</h2>
+            <p class="card-desc">
+              Every cycle begins inside an isolated germination bay where certified F1 parthenocarpic cucumber seeds are placed into sterile, pH-buffered cocopeat and rockwool plugs—completely free of soil.
+            </p>
+            <ul class="fact-list">
+              <li>
+                <span class="fact-icon">✓</span>
+                <div>
+                  <strong>Zero Soil-Borne Diseases</strong>
+                  <span>Sterile substrate eliminates root-knot nematodes &amp; soil pathogens.</span>
+                </div>
+              </li>
+              <li>
+                <span class="fact-icon">✓</span>
+                <div>
+                  <strong>Controlled Sprouting Climate</strong>
+                  <span>25°C &amp; 82% humidity ensures 98.4% uniform germination.</span>
+                </div>
+              </li>
+              <li>
+                <span class="fact-icon">✓</span>
+                <div>
+                  <strong>100% Traceable Seed Quality</strong>
+                  <span>Batch-coded, non-GMO seeds verified before every nursery run.</span>
+                </div>
+              </li>
+            </ul>
+            <div class="card-nav">
+              <button type="button" class="step-next-btn" data-goto="2">Next: Nutrient Circulation →</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Step 2: Nutrient Circulation & Growth -->
+        <article class="chapter step-chapter align-right" id="step-2" data-stage="2">
+          <div class="glass-card" id="card-2">
+            <div class="card-header-row">
+              <span class="step-tag">STEP 02 / 05</span>
+              <span class="zone-chip zone-water">Closed-Loop NFT</span>
+            </div>
+            <h2>Nutrient Circulation &amp; Growth</h2>
+            <p class="card-desc">
+              Sprouts move into vertical high-trellis NFT channels fed by UV-sterilized, RO-purified water. Roots absorb an exact mineral film while excess water recirculates in a closed loop.
+            </p>
+            <ul class="fact-list">
+              <li>
+                <span class="fact-icon">✓</span>
+                <div>
+                  <strong>IoT-Monitored pH &amp; EC Levels</strong>
+                  <span>Automated sensors lock pH at 5.8–6.2 and EC at 1.9 mS/cm 24/7.</span>
+                </div>
+              </li>
+              <li>
+                <span class="fact-icon">✓</span>
+                <div>
+                  <strong>90% Water Savings via RO Loop</strong>
+                  <span>Evaporative loss only—zero groundwater runoff or nutrient waste.</span>
+                </div>
+              </li>
+              <li>
+                <span class="fact-icon">✓</span>
+                <div>
+                  <strong>Balanced NPK &amp; Micro-Nutrition</strong>
+                  <span>Calcium, magnesium &amp; chelated iron dosed for crisp fruit cell walls.</span>
+                </div>
+              </li>
+            </ul>
+            <div class="card-nav">
+              <button type="button" class="step-prev-btn" data-goto="1">← Prev</button>
+              <button type="button" class="step-next-btn" data-goto="3">Next: Harvest &amp; Grading →</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Step 3: Harvest & Quality Grading -->
+        <article class="chapter step-chapter align-left" id="step-3" data-stage="3">
+          <div class="glass-card" id="card-3">
+            <div class="card-header-row">
+              <span class="step-tag">STEP 03 / 05</span>
+              <span class="zone-chip zone-emerald">Optical Sorting</span>
+            </div>
+            <h2>Harvest &amp; Quality Grading</h2>
+            <p class="card-desc">
+              At peak maturity, cucumbers are hand-clipped with sanitized shears directly onto a food-grade conveyor belt and sorted by optical sensors for uniform length, diameter, and gloss.
+            </p>
+            <ul class="fact-list">
+              <li>
+                <span class="fact-icon">✓</span>
+                <div>
+                  <strong>365-Day Year-Round Harvest</strong>
+                  <span>Climate-controlled polyhouse prevents seasonal price or supply shocks.</span>
+                </div>
+              </li>
+              <li>
+                <span class="fact-icon">✓</span>
+                <div>
+                  <strong>Zero Pesticides &amp; Zero Residue</strong>
+                  <span>Insect-netted polyhouse &amp; biocontrol mean 0.00 ppm chemical residue.</span>
+                </div>
+              </li>
+              <li>
+                <span class="fact-icon">✓</span>
+                <div>
+                  <strong>3.5x Higher Yield &amp; Uniform Crunch</strong>
+                  <span>Vertical trellising multiplies output per sq. ft. with Grade-A crunch.</span>
+                </div>
+              </li>
+            </ul>
+            <div class="card-nav">
+              <button type="button" class="step-prev-btn" data-goto="2">← Prev</button>
+              <button type="button" class="step-next-btn" data-goto="4">Next: Clean-Room Packaging →</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Step 4: Hygienic Packaging & Cold Chain -->
+        <article class="chapter step-chapter align-right" id="step-4" data-stage="4">
+          <div class="glass-card" id="card-4">
+            <div class="card-header-row">
+              <span class="step-tag">STEP 04 / 05</span>
+              <span class="zone-chip zone-metal">Clean Room 8.5°C</span>
+            </div>
+            <h2>Hygienic Packaging &amp; Cold Chain</h2>
+            <p class="card-desc">
+              Graded cucumbers enter a positive-pressure clean-room packhouse where automated air-knife drying, ozone mist sanitization, and breathable Agrovaas export crates lock in freshness.
+            </p>
+            <ul class="fact-list">
+              <li>
+                <span class="fact-icon">✓</span>
+                <div>
+                  <strong>FSSAI &amp; Export-Grade Hygiene</strong>
+                  <span>Food-safe stainless steel lines with full batch QR traceability.</span>
+                </div>
+              </li>
+              <li>
+                <span class="fact-icon">✓</span>
+                <div>
+                  <strong>Tamper-Proof Breathable Crates</strong>
+                  <span>Ventilated cartons &amp; retail punnets prevent bruising in transit.</span>
+                </div>
+              </li>
+              <li>
+                <span class="fact-icon">✓</span>
+                <div>
+                  <strong>Extended 14–18 Day Shelf Life</strong>
+                  <span>Rapid pre-cooling at 8.5°C preserves snap for hotels &amp; supermarkets.</span>
+                </div>
+              </li>
+            </ul>
+            <div class="card-nav">
+              <button type="button" class="step-prev-btn" data-goto="3">← Prev</button>
+              <button type="button" class="step-next-btn" data-goto="5">Next: Dispatch to Store →</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Step 5: Dispatch to Store -->
+        <article class="chapter step-chapter align-left" id="step-5" data-stage="5">
+          <div class="glass-card" id="card-5">
+            <div class="card-header-row">
+              <span class="step-tag">STEP 05 / 05</span>
+              <span class="zone-chip zone-water">Cold-Chain Fleet</span>
+            </div>
+            <h2>Dispatch to Store</h2>
+            <p class="card-desc">
+              Pre-cooled pallets roll straight from the clean room onto temperature-controlled Agrovaas reefer trucks, traveling directly from farm dock to regional supermarkets, hotel kitchens, and export hubs.
+            </p>
+            <ul class="fact-list">
+              <li>
+                <span class="fact-icon">✓</span>
+                <div>
+                  <strong>Same-Day Cold-Chain Dispatch</strong>
+                  <span>Harvested at dawn, dispatched before noon in 6°C GPS-tracked reefers.</span>
+                </div>
+              </li>
+              <li>
+                <span class="fact-icon">✓</span>
+                <div>
+                  <strong>Direct-From-Farm Reliability</strong>
+                  <span>Zero middlemen mandis—fewer touchpoints and lower shrink rate.</span>
+                </div>
+              </li>
+              <li>
+                <span class="fact-icon">✓</span>
+                <div>
+                  <strong>Fixed Contract Supply Windows</strong>
+                  <span>Predictable weekly tonnage and stable contract pricing year-round.</span>
+                </div>
+              </li>
+            </ul>
+            <div class="card-nav">
+              <button type="button" class="step-prev-btn" data-goto="4">← Prev</button>
+              <a href="#comparison" class="step-next-btn">See Yield &amp; ROI Data ↓</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PROFITABILITY & COMPARISON GRID
+    ========================================================= -->
+    <section class="section comparison-section" id="comparison">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Commercial Advantage</span>
+          <h2>Traditional Farming vs. Agrovaas Hydroponics</h2>
+          <p>
+            Engineered for procurement heads, retail category managers, and export buyers who require consistent quality, clean residue profiles, and uninterrupted year-round supply.
+          </p>
+        </div>
+
+        <!-- 4 Highlight Pillars -->
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <div class="pillar-value water">90%</div>
+            <div class="pillar-label">Less Water Used</div>
+            <p>Closed-loop RO nutrient recirculation saves 9 out of 10 liters compared to flood-irrigated soil farms.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-value emerald">3.5x</div>
+            <div class="pillar-label">Higher Yield / Sq. Ft.</div>
+            <p>High-density vertical trellis cultivation produces 3.5x more export-grade cucumbers per acre.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-value emerald">365</div>
+            <div class="pillar-label">Days Year-Round Supply</div>
+            <p>Climate-controlled polyhouses isolate crops from monsoons, heatwaves, and seasonal shortages.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-value water">100%</div>
+            <div class="pillar-label">Residue-Free Harvest</div>
+            <p>Zero synthetic pesticides, zero heavy-metal soil uptake, verified by independent NABL lab testing.</p>
+          </div>
+        </div>
+
+        <!-- Detailed Comparison Matrix -->
+        <div class="comparison-table-wrap">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Operational &amp; Buyer Metric</th>
+                <th>Traditional Open-Field Farming</th>
+                <th class="highlight-col">Agrovaas Closed-Loop Hydroponics</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Water Consumption (per kg produce)</strong></td>
+                <td>~180–220 Liters (High evaporation &amp; runoff)</td>
+                <td class="highlight-col"><strong>~18–20 Liters (90% Savings via RO Loop)</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Annual Yield Density</strong></td>
+                <td>1x Baseline (2 seasonal cycles/year)</td>
+                <td class="highlight-col"><strong>3.5x Higher Yield (Continuous 365-day cycles)</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Pesticide &amp; Chemical Residue</strong></td>
+                <td>Frequent foliar sprays; variable MRL risk</td>
+                <td class="highlight-col"><strong>0.00 ppm Detected (100% Residue-Free)</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Grade-A Size &amp; Crunch Uniformity</strong></td>
+                <td>55–65% pack-out (weather &amp; soil variance)</td>
+                <td class="highlight-col"><strong>96%+ Grade-A Export Uniformity</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Post-Harvest Shelf Life</strong></td>
+                <td>4–6 Days at ambient/standard transit</td>
+                <td class="highlight-col"><strong>14–18 Days (Pre-cooled &amp; Cold-Chain Packed)</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Supply &amp; Contract Predictability</strong></td>
+                <td>Vulnerable to unseasonal rain, pests &amp; price spikes</td>
+                <td class="highlight-col"><strong>Fixed Weekly Tonnage &amp; Stable Contract Pricing</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TRUST BADGES, METRICS & LAB REPORTS
+    ========================================================= -->
+    <section class="section metrics-section" id="metrics">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Verified Facility Scale &amp; Compliance</span>
+          <h2>Built for Institutional &amp; Export Audits</h2>
+          <p>
+            Every Agrovaas dispatch carries batch-level water, nutrient, and multi-residue lab documentation ready for supermarket QA teams and export customs.
+          </p>
+        </div>
+
+        <!-- Facility KPIs -->
+        <div class="kpi-strip">
+          <div class="kpi-box">
+            <span class="kpi-num">65,000 <small>sq. ft.</small></span>
+            <span class="kpi-title">Controlled Polyhouse Area</span>
+            <span class="kpi-sub">Positive-pressure nursery &amp; 14m vertical trellis bays</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-num">48 <small>Tons / Mo</small></span>
+            <span class="kpi-title">Monthly Production Capacity</span>
+            <span class="kpi-sub">1.6 Tons daily Grade-A harvest output</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-num">0.00 <small>ppm</small></span>
+            <span class="kpi-title">Certified Pesticide Residue</span>
+            <span class="kpi-sub">Tested across 210+ chemical compounds (LC-MS/GC-MS)</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-num">8.5°C</span>
+            <span class="kpi-title">Clean-Room Pre-Cool Dispatch</span>
+            <span class="kpi-sub">Same-day reefer logistics from dock to buyer DC</span>
+          </div>
+        </div>
+
+        <!-- Trust Badges -->
+        <div class="badges-row" aria-label="Certifications and Standards">
+          <div class="trust-badge">
+            <span class="badge-shield">FSSAI</span>
+            <div>
+              <strong>FSSAI Certified Facility</strong>
+              <span>Food-grade clean-room packhouse</span>
+            </div>
+          </div>
+          <div class="trust-badge">
+            <span class="badge-shield">NABL</span>
+            <div>
+              <strong>NABL Accredited Lab Tested</strong>
+              <span>Monthly residue &amp; heavy-metal audits</span>
+            </div>
+          </div>
+          <div class="trust-badge">
+            <span class="badge-shield">G.A.P.</span>
+            <div>
+              <strong>GlobalG.A.P. Aligned SOPs</strong>
+              <span>Export-ready traceability &amp; hygiene</span>
+            </div>
+          </div>
+          <div class="trust-badge">
+            <span class="badge-shield">ISO</span>
+            <div>
+              <strong>ISO 22000 Cold-Chain Protocol</strong>
+              <span>Closed-loop RO + UV water sterilization</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Downloadable Lab Reports -->
+        <div class="reports-grid">
+          <div class="report-card">
+            <div class="report-meta">
+              <span class="report-tag">NABL LAB CERTIFICATE • BATCH AGV-2612</span>
+              <span class="report-status">PASS • ND (Not Detected)</span>
+            </div>
+            <h3>Multi-Residue Pesticide &amp; Heavy Metal Analysis</h3>
+            <p>
+              Independent LC-MS/MS &amp; GC-MS/MS screening across 214 organochlorine, organophosphate, and synthetic pyrethroid compounds on Agrovaas English Cucumbers.
+            </p>
+            <div class="report-actions">
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm preview-report-btn"
+                data-report="residue"
+              >
+                Preview Certificate
+              </button>
+              <a
+                href="./reports/Agrovaas_NABL_Residue_Report.html"
+                download="Agrovaas_NABL_Residue_Report.html"
+                class="btn btn-primary btn-sm"
+              >
+                Download Lab Report
+              </a>
+            </div>
+          </div>
+
+          <div class="report-card">
+            <div class="report-meta">
+              <span class="report-tag">RO &amp; NPK AUDIT • BATCH AGV-WTR-12</span>
+              <span class="report-status">TDS 14 ppm • UV Sterile</span>
+            </div>
+            <h3>RO Source Water Purity &amp; Microbial Hygiene Report</h3>
+            <p>
+              Closed-loop nutrient feed water audit confirming absence of E. coli, Salmonella, heavy metals, and balanced food-grade hydroponic mineral composition.
+            </p>
+            <div class="report-actions">
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm preview-report-btn"
+                data-report="water"
+              >
+                Preview Audit
+              </button>
+              <a
+                href="./reports/Agrovaas_Water_NPK_Audit.html"
+                download="Agrovaas_Water_NPK_Audit.html"
+                class="btn btn-primary btn-sm"
+              >
+                Download Water Report
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BULK ORDER & EXPORT INQUIRY FORM
+    ========================================================= -->
+    <section class="section inquiry-section" id="bulk-order">
+      <div class="container">
+        <div class="inquiry-grid">
+          <div class="inquiry-info">
+            <span class="section-eyebrow">Direct Farm Supply &amp; Exports</span>
+            <h2>Schedule a Trial Shipment or Contract Supply</h2>
+            <p>
+              Partner directly with Agrovaas for consistent weekly volumes of uniform, crisp, residue-free hydroponic cucumbers packed to your retail or culinary specifications.
+            </p>
+
+            <div class="supply-list">
+              <div class="supply-item">
+                <div class="supply-dot"></div>
+                <div>
+                  <strong>Supermarkets &amp; Q-Commerce</strong>
+                  <span>Custom barcoded punnets (300g / 500g) or bulk flow-wrap crates.</span>
+                </div>
+              </div>
+              <div class="supply-item">
+                <div class="supply-dot"></div>
+                <div>
+                  <strong>Luxury Hotels &amp; Cloud Kitchens</strong>
+                  <span>Uniform 18–22 cm seedless English cucumbers with zero bitter ends.</span>
+                </div>
+              </div>
+              <div class="supply-item">
+                <div class="supply-dot"></div>
+                <div>
+                  <strong>Wholesale &amp; Export Houses</strong>
+                  <span>APEDA-aligned carton palletization &amp; cold-chain dispatch ready.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="sla-banner">
+              <strong>Farm Location: Agra, Uttar Pradesh • WhatsApp Desk: <a href="https://wa.me/919871766154?text=Hello%20Agrovaas%2C%20I%20would%20like%20to%20inquire%20about%20bulk%20hydroponic%20cucumber%20supply." target="_blank" rel="noopener noreferrer" style="color: var(--emerald-700);">+91 98717 66154</a></strong>
+              <span>We dispatch from Agra, Uttar Pradesh — shipping refrigerated 10 kg sample evaluation crates and responding to commercial RFQs within 4 business hours.</span>
+            </div>
+          </div>
+
+          <div class="inquiry-form-card">
+            <form id="bulk-order-form" novalidate>
+              <h3>Request Bulk Quote</h3>
+
+              <div class="form-row">
+                <label for="business-name">Business / Organization Name *</label>
+                <input
+                  type="text"
+                  id="business-name"
+                  name="businessName"
+                  placeholder="e.g., FreshMart Retail Pvt. Ltd."
+                  required
+                />
+              </div>
+
+              <div class="form-two-col">
+                <div class="form-row">
+                  <label for="quantity-tons">Required Quantity (Tons / Week) *</label>
+                  <input
+                    type="number"
+                    id="quantity-tons"
+                    name="quantityTons"
+                    min="0.2"
+                    step="0.1"
+                    placeholder="e.g., 4.5"
+                    required
+                  />
+                  <div class="qty-presets" role="group" aria-label="Quick quantity presets">
+                    <button type="button" class="preset-chip" data-qty="1">1 T/wk</button>
+                    <button type="button" class="preset-chip" data-qty="3">3 T/wk</button>
+                    <button type="button" class="preset-chip" data-qty="8">8 T/wk</button>
+                    <button type="button" class="preset-chip" data-qty="12">12+ T/wk</button>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <label for="delivery-location">Delivery Location (City / Port) *</label>
+                  <input
+                    type="text"
+                    id="delivery-location"
+                    name="deliveryLocation"
+                    placeholder="e.g., Mumbai / JNPT / Delhi NCR"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-two-col">
+                <div class="form-row">
+                  <label for="contact-name">Contact Person *</label>
+                  <input
+                    type="text"
+                    id="contact-name"
+                    name="contactName"
+                    placeholder="Full Name &amp; Designation"
+                    required
+                  />
+                </div>
+
+                <div class="form-row">
+                  <label for="contact-phone">Phone / WhatsApp *</label>
+                  <input
+                    type="tel"
+                    id="contact-phone"
+                    name="contactPhone"
+                    placeholder="+91 98XXX XXXXX"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <label for="contact-email">Work Email *</label>
+                <input
+                  type="email"
+                  id="contact-email"
+                  name="contactEmail"
+                  placeholder="procurement@company.com"
+                  required
+                />
+              </div>
+
+              <div class="form-row">
+                <label for="packaging-notes">Packaging / Export Specifications (Optional)</label>
+                <textarea
+                  id="packaging-notes"
+                  name="packagingNotes"
+                  rows="2"
+                  placeholder="e.g., 5 kg vented export cartons, shrink-wrapped retail units, or sample crate request"
+                ></textarea>
+              </div>
+
+              <p class="form-error" id="form-error" role="alert" hidden></p>
+
+              <button type="submit" class="btn btn-primary btn-lg btn-full">
+                Submit Bulk Supply Inquiry
+              </button>
+            </form>
+
+            <!-- Success State -->
+            <div class="form-success" id="form-success" hidden>
+              <div class="success-icon">✓</div>
+              <h3>Bulk Supply Inquiry Logged</h3>
+              <p id="success-summary"></p>
+              <div class="ref-box">
+                <span>Reference ID</span>
+                <strong id="ref-id-code">AGV-RFQ-2026</strong>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:10px; align-items:center;">
+                <a
+                  id="whatsapp-send-link"
+                  href="https://wa.me/919871766154?text=Hello%20Agrovaas%2C%20I%20would%20like%20to%20inquire%20about%20bulk%20hydroponic%20cucumber%20supply."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary btn-lg btn-full"
+                >
+                  Send Inquiry on WhatsApp (+91 98717 66154)
+                </a>
+                <button type="button" class="btn btn-secondary" id="reset-form-btn">
+                  Submit Another Inquiry
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>AGROVAAS</strong>
+        <span>Fresh Goodness From Our Farms • Agra, Uttar Pradesh • Hydroponic Supply</span>
+      </div>
+      <div class="footer-links">
+        <a href="#top">Plant Tour</a>
+        <a href="#comparison">Yield Comparison</a>
+        <a href="#metrics">NABL Reports</a>
+        <a href="#bulk-order">Bulk Desk</a>
+        <a href="https://www.instagram.com/agrovaas/" target="_blank" rel="noopener noreferrer">@agrovaas</a>
+      </div>
+      <div class="footer-copy">
+        © 2026 Agrovaas Farms • Agra, Uttar Pradesh • Bulk Desk: <a href="https://wa.me/919871766154?text=Hello%20Agrovaas%2C%20I%20would%20like%20to%20inquire%20about%20bulk%20hydroponic%20cucumber%20supply." target="_blank" rel="noopener noreferrer" style="color:#a7f3d0;">+91 98717 66154</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lab Report Preview Modal -->
+  <div class="modal-backdrop" id="report-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-title">Lab Certificate Preview</h3>
+        <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-foot">
+        <a id="modal-download-link" href="#" download class="btn btn-primary btn-sm">Download Full Certificate</a>
+        <button type="button" class="btn btn-secondary btn-sm" id="modal-dismiss-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+  <!-- Main Scrollytelling Application -->
+  <script type="module" src="./main.js?v=0.03g"></script>
+</body>
+</html>
